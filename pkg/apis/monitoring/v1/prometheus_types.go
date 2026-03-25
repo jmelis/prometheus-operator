@@ -1886,6 +1886,14 @@ type Sigv4 struct {
 	// roleArn defines the named AWS profile used to authenticate.
 	// +optional
 	RoleArn string `json:"roleArn,omitempty"`
+	// serviceName defines the AWS service name used for SigV4 signing.
+	// If not specified, the default value is "aps" (Amazon Managed Prometheus).
+	// Some use cases may require a different service name, for example
+	// "execute-api" for signing requests to an Amazon API Gateway.
+	// It requires Prometheus >= v3.5.0.
+	//
+	// +optional
+	ServiceName string `json:"serviceName,omitempty"`
 	// useFIPSSTSEndpoint defines the FIPS mode for the AWS STS endpoint.
 	// It requires Prometheus >= v2.54.0.
 	//

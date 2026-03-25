@@ -28,6 +28,7 @@ type Sigv4ApplyConfiguration struct {
 	SecretKey          *corev1.SecretKeySelector `json:"secretKey,omitempty"`
 	Profile            *string                   `json:"profile,omitempty"`
 	RoleArn            *string                   `json:"roleArn,omitempty"`
+	ServiceName        *string                   `json:"serviceName,omitempty"`
 	UseFIPSSTSEndpoint *bool                     `json:"useFIPSSTSEndpoint,omitempty"`
 }
 
@@ -74,6 +75,14 @@ func (b *Sigv4ApplyConfiguration) WithProfile(value string) *Sigv4ApplyConfigura
 // If called multiple times, the RoleArn field is set to the value of the last call.
 func (b *Sigv4ApplyConfiguration) WithRoleArn(value string) *Sigv4ApplyConfiguration {
 	b.RoleArn = &value
+	return b
+}
+
+// WithServiceName sets the ServiceName field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the ServiceName field is set to the value of the last call.
+func (b *Sigv4ApplyConfiguration) WithServiceName(value string) *Sigv4ApplyConfiguration {
+	b.ServiceName = &value
 	return b
 }
 
