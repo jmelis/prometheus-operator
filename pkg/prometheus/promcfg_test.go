@@ -4512,6 +4512,28 @@ func TestRemoteWriteConfig(t *testing.T) {
 			golden: "RemoteWriteConfig_v2.54.0.golden",
 		},
 		{
+			version: "v3.5.0",
+			remoteWrite: monitoringv1.RemoteWriteSpec{
+				URL: "http://example.com",
+				Sigv4: &monitoringv1.Sigv4{
+					Region:      "us-central-0",
+					ServiceName: "execute-api",
+				},
+			},
+			golden: "RemoteWriteConfig_Sigv4ServiceName_v3.5.0.golden",
+		},
+		{
+			version: "v3.4.0",
+			remoteWrite: monitoringv1.RemoteWriteSpec{
+				URL: "http://example.com",
+				Sigv4: &monitoringv1.Sigv4{
+					Region:      "us-central-0",
+					ServiceName: "execute-api",
+				},
+			},
+			golden: "RemoteWriteConfig_Sigv4ServiceName_v3.4.0.golden",
+		},
+		{
 			// Empty metadataConfig defaults to no metadata being sent.
 			remoteWrite: monitoringv1.RemoteWriteSpec{
 				URL:            "http://example.com",
