@@ -1593,6 +1593,14 @@ spec:
                               - key
                               type: object
                               x-kubernetes-map-type: atomic
+                            serviceName:
+                              description: |-
+                                serviceName defines the AWS service name used for SigV4 signing.
+                                If not specified, the default value is "aps" (Amazon Managed Prometheus).
+                                Some use cases may require a different service name, for example
+                                "execute-api" for signing requests to an Amazon API Gateway.
+                                It requires Prometheus >= v3.5.0.
+                              type: string
                             useFIPSSTSEndpoint:
                               description: |-
                                 useFIPSSTSEndpoint defines the FIPS mode for the AWS STS endpoint.
@@ -7888,6 +7896,14 @@ spec:
                           - key
                           type: object
                           x-kubernetes-map-type: atomic
+                        serviceName:
+                          description: |-
+                            serviceName defines the AWS service name used for SigV4 signing.
+                            If not specified, the default value is "aps" (Amazon Managed Prometheus).
+                            Some use cases may require a different service name, for example
+                            "execute-api" for signing requests to an Amazon API Gateway.
+                            It requires Prometheus >= v3.5.0.
+                          type: string
                         useFIPSSTSEndpoint:
                           description: |-
                             useFIPSSTSEndpoint defines the FIPS mode for the AWS STS endpoint.
